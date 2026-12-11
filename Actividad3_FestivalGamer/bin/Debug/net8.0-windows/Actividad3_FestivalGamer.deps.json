@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Actividad3_FestivalGamer/1.0.0": {
+        "runtime": {
+          "Actividad3_FestivalGamer.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Actividad3_FestivalGamer/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

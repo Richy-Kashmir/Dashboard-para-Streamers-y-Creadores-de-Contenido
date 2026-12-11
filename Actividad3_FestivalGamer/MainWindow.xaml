@@ -1,0 +1,101 @@
+<Window x:Class="Actividad3_FestivalGamer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mapa Festival Gamer 2026"
+        Height="620" Width="900"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+
+        <!-- Fila 0: mapa | Fila 1: botones -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== MAPA (posicionamiento absoluto) ===== -->
+        <!-- Nivel 3: cada imagen tiene un Tag con la clave de su zona
+             y el mismo evento MouseLeftButtonDown -->
+        <Canvas Grid.Row="0" Background="LightGray">
+
+            <Image Source="Images/escenario.png"
+                   Width="150"
+                   Canvas.Left="50"
+                   Canvas.Top="50"
+                   Tag="escenario"
+                   Cursor="Hand"
+                   ToolTip="Escenario principal"
+                   MouseLeftButtonDown="Zona_MouseLeftButtonDown"/>
+
+            <Image Source="Images/foodtruck.png"
+                   Width="100"
+                   Canvas.Left="300"
+                   Canvas.Top="200"
+                   Tag="foodtruck"
+                   Cursor="Hand"
+                   ToolTip="Food trucks"
+                   MouseLeftButtonDown="Zona_MouseLeftButtonDown"/>
+
+            <Image Source="Images/tienda.png"
+                   Width="100"
+                   Canvas.Left="500"
+                   Canvas.Top="100"
+                   Tag="tienda"
+                   Cursor="Hand"
+                   ToolTip="Zona de tiendas"
+                   MouseLeftButtonDown="Zona_MouseLeftButtonDown"/>
+
+            <!-- Nivel 1: zonas nuevas -->
+            <Image Source="Images/vr.png"
+                   Width="100"
+                   Canvas.Left="720"
+                   Canvas.Top="40"
+                   Tag="vr"
+                   Cursor="Hand"
+                   ToolTip="Realidad Virtual"
+                   MouseLeftButtonDown="Zona_MouseLeftButtonDown"/>
+
+            <Image Source="Images/simuladores.png"
+                   Width="100"
+                   Canvas.Left="80"
+                   Canvas.Top="290"
+                   Tag="simuladores"
+                   Cursor="Hand"
+                   ToolTip="Simuladores"
+                   MouseLeftButtonDown="Zona_MouseLeftButtonDown"/>
+
+            <Image Source="Images/indie.png"
+                   Width="100"
+                   Canvas.Left="660"
+                   Canvas.Top="270"
+                   Tag="indie"
+                   Cursor="Hand"
+                   ToolTip="Zona Indie"
+                   MouseLeftButtonDown="Zona_MouseLeftButtonDown"/>
+
+        </Canvas>
+
+        <!-- ===== BOTONES ===== -->
+        <StackPanel Grid.Row="1" Margin="10">
+
+            <!-- Nivel 2: un botón por zona (todos usan el mismo evento y un Tag) -->
+            <WrapPanel HorizontalAlignment="Center">
+                <Button Content="Escenario"   Tag="escenario"   Width="110" Margin="4" Click="Zona_Click"/>
+                <Button Content="Food trucks" Tag="foodtruck"   Width="110" Margin="4" Click="Zona_Click"/>
+                <Button Content="Tiendas"     Tag="tienda"      Width="110" Margin="4" Click="Zona_Click"/>
+                <Button Content="Zona VR"     Tag="vr"          Width="110" Margin="4" Click="Zona_Click"/>
+                <Button Content="Simuladores" Tag="simuladores" Width="110" Margin="4" Click="Zona_Click"/>
+                <Button Content="Zona Indie"  Tag="indie"       Width="110" Margin="4" Click="Zona_Click"/>
+            </WrapPanel>
+
+            <!-- Botón original de la actividad -->
+            <Button Content="Mostrar información"
+                    Width="180"
+                    Height="40"
+                    Margin="0,8,0,0"
+                    Click="Button_Click"/>
+
+        </StackPanel>
+
+    </Grid>
+</Window>
